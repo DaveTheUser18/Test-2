@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Science Quiz Game</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e3f2fd;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .quiz-box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 400px;
+        margin: auto;
+        box-shadow: 0 0 10px gray;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #nextBtn {
+        background: #2196f3;
+        color: white;
+        border: none;
+    }
+
+    #restartBtn {
+        background: green;
+        color: white;
+        border: none;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🔬 Science Quiz Game</h1>
+
+<div class="quiz-box">
+    <h2 id="question">Question appears here</h2>
+
+    <div id="answers"></div>
+
+    <button id="nextBtn">Next Question</button>
+    <button id="restartBtn">Restart Quiz</button>
+
+    <h3 id="score"></h3>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "What planet is known as the Red Planet?",
+        answers: ["Earth", "Mars", "Jupiter", "Venus"],
+        correct: "Mars"
+    },
+    {
+        question: "What gas do plants use for photosynthesis?",
+        answers: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+        correct: "Carbon Dioxide"
+    },
+    {
+        question: "What part of the cell contains DNA?",
+        answers: ["Nucleus", "Membrane", "Cytoplasm", "Ribosome"],
+        correct: "Nucleus"
+    },
+    {
+        question: "What force keeps us on the ground?",
+        answers: ["Magnetism", "Gravity", "Friction", "Electricity"],
+        correct: "Gravity"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const scoreEl = document.getElementById("score");
+const restartBtn = document.getElementById("restartBtn");
+
+function loadQuestion() {
+    answersEl.innerHTML = "";
+
+    let q = quizData[currentQuestion];
+    questionEl.textContent = q.question;
+
+    q.answers.forEach(answer => {
+        let btn = document.createElement("button");
+        btn.textContent = answer;
+
+        btn.onclick = () => checkAnswer(answer);
+
+        answersEl.appendChild(btn);
+    });
+}
+
+function checkAnswer(answer) {
+    if (answer === quizData[currentQuestion].correct) {
+        score++;
+        alert("Correct ✅");
+    } else {
+        alert("Wrong ❌");
+    }
+}
+
+nextBtn.onclick = () => {
+    currentQuestion++;
+
+    if (currentQuestion < quizData.length) {
+        loadQuestion();
+    } else {
+        showScore();
+    }
+};
+
+function showScore() {
+    questionEl.textContent = "Quiz Finished!";
+    answersEl.innerHTML = "";
+    nextBtn.style.display = "none";
+    restartBtn.style.display = "block";
+
+    scoreEl.textContent = "Your Score: " + score + " / " + quizData.length;
+}
+
+restartBtn.onclick = () => {
+    currentQuestion = 0;
+    score = 0;
+    nextBtn.style.display = "block";
+    restartBtn.style.display = "none";
+    scoreEl.textContent = "";
+    loadQuestion();
+};
+
+loadQuestion();
+</script>
+
+</body>
+</html>
